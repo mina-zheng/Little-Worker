@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f17921b89be3b94399ef5cf3ed94d47, type: 3}
+  m_Name: agricultureFriendlyAction
+  m_EditorClassIdentifier: Assembly-CSharp::card
+  cardArt: {fileID: -7110912216835120428, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
+  cardName: Agriculture Friendly Technology
+  cardDescription: x1.2 / Environment Card
+  cardType: 2
+  cardPolicy: 0
+  basePoints: 0
+  multPoints: 0
+  mult: 1.2
+  anyOf:
+  - all:
+    - kind: 0
+      policy: 0
+      type: 0

@@ -1,0 +1,96 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+
+public class GameManager : MonoBehaviour
+{
+    // Global access point for other scripts
+    public static GameManager Instance { get; private set; }
+
+    // Example game data you want to track
+    public int points = 0;
+    public List<card> owned = new List<card>();
+    private List<card> deck;
+    private void Awake()
+    {
+        // Ensure only one GameManager exists in the scene
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        BuildDeck();
+
+    }
+
+    public void AddCard(card c)
+    {
+        owned.Add(c);
+        points = ComputePoints();
+    }
+    public int ComputePoints()
+    {
+        float additive = 0f;    
+        float multiplier = 1f;  
+
+        foreach (card c in owned)
+        {
+            int matches = CountMatches(c);
+            additive += c.basePoints + c.multPoints * matches;
+            multiplier *= Mathf.Pow(c.mult, matches);
+        }
+        if (owned.Count < 5) multiplier = 1f;
+        return Mathf.RoundToInt(additive * multiplier);
+    }
+    int CountMatches(card c)
+    {
+        int matches = 0;
+        foreach (card other in owned)
+        {
+            if (other == c) continue;   
+            if (c.MatchesAny(other)) matches++;
+        }
+        return matches;
+    }
+    void BuildDeck()
+    {
+        deck = Resources.LoadAll<card>("Cards").ToList();
+        for (int i = deck.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (deck[i], deck[j]) = (deck[j], deck[i]);
+        }
+    }
+
+    public List<card> DrawOffer()
+    {
+        var offer = new List<card>();
+
+        for (int i = 0; i < 2; i++)
+        {
+            offer.Add(deck[0]);
+            deck.RemoveAt(0);
+
+        }
+        return offer;
+    }
+
+    public void Return(card c)
+    {
+        int idx = Random.Range(0, deck.Count + 1);
+        deck.Insert(idx, c);
+    }
+
+    float CardScore(card c)
+    {
+        int matches = 0;
+        foreach (card other in owned)
+        {
+            if (other == c) continue;   // a card never counts itself
+            if (c.MatchesAny(other)) matches++;
+        }
+        return (c.basePoints + c.multPoints * matches);
+    }
+}

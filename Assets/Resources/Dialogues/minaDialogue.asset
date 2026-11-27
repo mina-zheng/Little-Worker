@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
+  m_Name: minaDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  npcName: mina
+  mapPrefab: {fileID: 5685388699230998794, guid: 9a20ce50691d7df42a4aee082f2f3401, type: 3}
+  npcPortrait: {fileID: 1263706544, guid: bccafa794f6cbda4b958df9529a9d20e, type: 3}
+  dialogueLines:
+  - meow
+  autoProgressLines: 00y
+  typingSpeed: 0.05
+  voicePitch: 1
+  autoProgressDelay: 1.5
