@@ -43,7 +43,7 @@ public class DialogueManager : MonoBehaviour
     }
     void Update()
     {
-        if (!isActive || Time.frameCount == startFrame) return; // ignore the click that opened it
+        if (!isActive || Time.frameCount == startFrame) return; 
 
         bool pressed =
             (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) ||
@@ -106,6 +106,19 @@ public class DialogueManager : MonoBehaviour
         if (routine != null) StopCoroutine(routine);
         panel.SetActive(false);
         isActive = false;
+
+        if (data.isBoss)
+        {
+            int score = GameManager.Instance.points;
+            bool won = score >= data.winPoints;
+            if (BossResultUI.Instance != null)
+                BossResultUI.Instance.Show(won, score, data.winPoints);
+            else
+                Debug.Log(won ? $"WIN {score}/{data.winPoints}" : $"LOSE {score}/{data.winPoints}");
+            return;
+        }
+
+        if (!data.givesCards) return;
 
         var offer = GameManager.Instance.DrawOffer();
         if (offer != null && CardChoiceUI.Instance != null)

@@ -1,0 +1,30 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class BossResultUI : MonoBehaviour
+{
+    public static BossResultUI Instance;
+
+    [SerializeField] private GameObject panel;
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text detailText;
+
+    void Awake()
+    {
+        Instance = this;
+        panel.SetActive(false);
+    }
+
+    public void Show(bool won, int score, int needed)
+    {
+        titleText.text = won ? "You win!" : "You lose";
+        detailText.text = $"Score {score} / {needed} needed";
+        panel.SetActive(true);
+    }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+}

@@ -12,4 +12,8 @@ public class npcDialogue : ScriptableObject
     public float voicePitch = 1f;
 
     public float autoProgressDelay = 1.5f;
+
+    public bool givesCards = true;  // for normal NPCS, false for boss
+    public bool isBoss = false;
+    public int winPoints = 28;
 }

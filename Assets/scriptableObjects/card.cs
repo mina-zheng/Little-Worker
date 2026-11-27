@@ -34,7 +34,7 @@ public class CardCondition
 [System.Serializable]
 public class ConditionGroup
 {
-    public CardCondition[] all;   // every condition here must match
+    public CardCondition[] all;   // for ANDS
 
     public bool Matches(card c)
     {

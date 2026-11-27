@@ -6,8 +6,8 @@ public class cardSpawner : MonoBehaviour
 {
     public static cardSpawner Instance;
 
-    [SerializeField] private Transform container;      // drag the yellow panel here
-    [SerializeField] private GameObject cardSlotPrefab; // the CardSlot prefab
+    [SerializeField] private Transform container;      
+    [SerializeField] private GameObject cardSlotPrefab;
 
     private readonly List<Sprite> cards = new List<Sprite>();
 

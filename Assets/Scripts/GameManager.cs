@@ -7,13 +7,11 @@ public class GameManager : MonoBehaviour
     // Global access point for other scripts
     public static GameManager Instance { get; private set; }
 
-    // Example game data you want to track
     public int points = 0;
     public List<card> owned = new List<card>();
     private List<card> deck;
     private void Awake()
     {
-        // Ensure only one GameManager exists in the scene
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -88,7 +86,7 @@ public class GameManager : MonoBehaviour
         int matches = 0;
         foreach (card other in owned)
         {
-            if (other == c) continue;   // a card never counts itself
+            if (other == c) continue;  
             if (c.MatchesAny(other)) matches++;
         }
         return (c.basePoints + c.multPoints * matches);

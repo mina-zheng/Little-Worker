@@ -8,13 +8,13 @@ public class mapUpdate : MonoBehaviour
     [SerializeField] private Collider2D mapBoundary;
     [SerializeField] private Transform destination;
     [SerializeField] private CinemachineCamera vcam;
-    [SerializeField] private int pointsRequired = 0;
+    [SerializeField] private int cardsRequired = 5;
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (GameManager.Instance != null && GameManager.Instance.points < pointsRequired)
+        if (GameManager.Instance != null && GameManager.Instance.owned.Count > cardsRequired)
         {
-            Debug.Log("Not enough points yet");
+            Debug.Log("Not enough cards yet");
             return; 
         }
         if (!other.CompareTag("Player")) return;

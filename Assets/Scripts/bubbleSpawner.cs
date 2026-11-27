@@ -19,7 +19,6 @@ public class bubbleSpawner : MonoBehaviour
 
     void Start()
     {
-        // Auto-find player if spawned from a prefab where scene references aren't saved
         if (player == null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
