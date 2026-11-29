@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class bubbleSpawner : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class bubbleSpawner : MonoBehaviour
     private Collider2D objectCollider;
 
     public npcDialogue dialogue;
-
+    public float gapRatio = 0.1f;
     public float interactRange = 2f;
     public int points = 10;
     public bool oneTime = true;
@@ -27,12 +28,43 @@ public class bubbleSpawner : MonoBehaviour
 
         if (bubblePrefab != null)
         {
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();   // the NPC's own sprite
             currentBubble = Instantiate(bubblePrefab, transform);
-            currentBubble.transform.localPosition = offset;
+
+            PlaceBubble(sr);
+
+            Debug.Log($"{name}: bubble at {currentBubble.transform.position}, sprite found: {sr != null}");
+
             objectCollider = currentBubble.GetComponentInChildren<Collider2D>();
             currentBubble.SetActive(true);
         }
     }
+    void PlaceBubble(SpriteRenderer sr)
+    {
+        if (sr == null || sr.sprite == null)
+        {
+            currentBubble.transform.localPosition = offset;   
+            return;
+        }
+
+        Bounds b = sr.bounds;
+        float targetBottom = b.max.y + b.size.y * gapRatio;
+
+        currentBubble.transform.position = new Vector3(b.center.x, targetBottom, transform.position.z);
+
+        Image img = currentBubble.GetComponentInChildren<Image>();
+        if (img != null)
+        {
+            Vector3[] c = new Vector3[4];
+            img.rectTransform.GetWorldCorners(c);     
+            float bottom = c[0].y;
+            float centerX = (c[0].x + c[3].x) * 0.5f;
+            currentBubble.transform.position += new Vector3(b.center.x - centerX, targetBottom - bottom, 0f);
+        }
+
+        Debug.Log($"{name}: bubble at {currentBubble.transform.position}, NPC at {transform.position}");
+    }
+
 
     void Update()
     {

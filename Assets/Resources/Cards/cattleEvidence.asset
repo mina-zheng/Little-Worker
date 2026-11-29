@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: 7457957793546461271, guid: 6c49f42417c76bd41b923ca3b0e434c3, type: 3}
   cardName: Cattle
-  cardDescription: +3, +2 / Environmental Evidence
-  cardType: 0
+  cardDescription: +3, +2 / Environmental
+  cardType: 1
   cardPolicy: 0
   basePoints: 3
   multPoints: 0

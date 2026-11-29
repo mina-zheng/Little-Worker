@@ -73,8 +73,9 @@ public class CardChoiceUI : MonoBehaviour
 
     void Pick(card chosen, card other)
     {
+        cardSpawner.Instance?.HideTooltip();
         GameManager.Instance.AddCard(chosen);
-        cardSpawner.Instance?.AddCard(chosen.cardArt);
+        cardSpawner.Instance?.AddCard(chosen.cardArt, $"{chosen.cardPolicy}\n{chosen.cardDescription}", chosen.cardName);
         GameManager.Instance.Return(other); 
         panel.SetActive(false);
         IsOpen = false;

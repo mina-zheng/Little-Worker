@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f17921b89be3b94399ef5cf3ed94d47, type: 3}
   m_Name: wageGapEvidence
   m_EditorClassIdentifier: Assembly-CSharp::card
-  cardArt: {fileID: 8351204385094674397, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
+  cardArt: {fileID: 2008953440434166179, guid: dee41c8758d1d2043aeddd4ee9af88b2, type: 3}
   cardName: Wage Gap
   cardDescription: +2, +3 / Evidence
   cardType: 0

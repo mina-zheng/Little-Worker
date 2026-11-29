@@ -16,9 +16,13 @@ MonoBehaviour:
   mapPrefab: {fileID: 5685388699230998794, guid: 30ace909cfaf7264ea0baa6f52399eb1, type: 3}
   npcPortrait: {fileID: -1183310678, guid: 0b6acb106ef6d0b4e9ad73cde6e7e6b0, type: 3}
   dialogueLines:
-  - Hello!
-  - magic and stuff
+  - I can't afford baby formula for my children.
+  - It's all because of Arbot. I hear they make all the formula.
+  - Prices are so high, but no one else seels it but them!
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

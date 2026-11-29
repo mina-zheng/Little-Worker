@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: -5461931501719831330, guid: 90e5482ae8418534fb8bf0ee8d976122, type: 3}
   cardName: Sick Baby
-  cardDescription: +5
+  cardDescription: +4
   cardType: 0
   cardPolicy: 1
   basePoints: 4

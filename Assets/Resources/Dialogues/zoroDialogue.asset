@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
   m_Name: zoroDialogue
   m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
-  npcName: zoro
+  npcName: Zoro
   mapPrefab: {fileID: 5685388699230998794, guid: 402d63f6ee2a1054195355b45ec6ee7c, type: 3}
   npcPortrait: {fileID: -465732301, guid: 7a058e0c4f1d1e740b0e097632412eaf, type: 3}
   dialogueLines:
-  - I'm Savvy :)
+  - It is the time to push towards solar.
+  - Now, it is cheaper and better than ever. No more reason for oil or gas!
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

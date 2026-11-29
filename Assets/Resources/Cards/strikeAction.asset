@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: 4450838046558255217, guid: 0e7274ac923d5234ea49b93cd53d4efc, type: 3}
   cardName: Worker's Strike
-  cardDescription: x1.2 / Testimony
+  cardDescription: x1.2 / Action
   cardType: 2
   cardPolicy: 1
   basePoints: 0
@@ -24,4 +24,4 @@ MonoBehaviour:
   - all:
     - kind: 1
       policy: 0
-      type: 0
+      type: 2

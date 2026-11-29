@@ -4,45 +4,24 @@ using UnityEngine.InputSystem;
 public class menuController : MonoBehaviour
 {
     public GameObject menuCanvas;
-    public GameObject handCanvas;
 
-    private int currentState = 0;
+    public GameObject referenceMenu;
+    private bool currentState = false;
     void Start()
     {
-        UpdateUI();
-    }
-
-    public void cycle()
-    {
-        currentState = (currentState + 1) % 3;
-        UpdateUI();
+        menuCanvas.SetActive(false);
+        referenceMenu.SetActive(false);
     }
 
     void Update()
     {
-        if (Keyboard.current != null &&
-            Keyboard.current.tabKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
         {
-            cycle();
+            menuCanvas.SetActive(!menuCanvas.activeSelf);
         }
-    }
-    void UpdateUI()
-    {
-
-        switch (currentState)
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
         {
-            case 0:
-                menuCanvas.SetActive(false);
-                handCanvas.SetActive(false);
-                break;
-            case 1:
-                handCanvas.SetActive(true);
-                menuCanvas.SetActive(false);
-                break;
-            case 2:
-                handCanvas.SetActive(false);
-                menuCanvas.SetActive(true);
-                break;
+            referenceMenu.SetActive(!referenceMenu.activeSelf);
         }
     }
 

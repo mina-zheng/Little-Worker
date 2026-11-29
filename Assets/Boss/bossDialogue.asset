@@ -16,8 +16,12 @@ MonoBehaviour:
   mapPrefab: {fileID: 5685388699230998794, guid: 407d29e2b2e277941817ef52c802d8ac, type: 3}
   npcPortrait: {fileID: 2477334, guid: e31e2736581553d4d806f4a6672c3f09, type: 3}
   dialogueLines:
-  - snort
+  - You think you stand a chance, little worker?
+  - We shall see.
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 0
+  isBoss: 1
+  winPoints: 27

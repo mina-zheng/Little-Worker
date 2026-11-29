@@ -16,8 +16,13 @@ MonoBehaviour:
   mapPrefab: {fileID: 5685388699230998794, guid: c5f187d40307ac24ca7a367fe603f0d7, type: 3}
   npcPortrait: {fileID: -724333892, guid: 02d485130d69447419ff75ef42352a5c, type: 3}
   dialogueLines:
-  - mm doom
+  - My family used to grow potatos on this land.
+  - 'All my neighbors here were once farmers. Peanuts, oats.. we all had our specialties. '
+  - 'Now it is all soybean. That is all that sells. '
   autoProgressLines: 
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

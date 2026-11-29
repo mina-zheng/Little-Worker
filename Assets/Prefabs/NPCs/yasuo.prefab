@@ -259,7 +259,8 @@ MonoBehaviour:
   bubblePrefab: {fileID: 7205403993904971952, guid: b0219a1864b79a94e904eb96158a9f80, type: 3}
   offset: {x: 0, y: 1, z: 0}
   player: {fileID: 0}
-  dialogue: {fileID: 11400000, guid: 181da0a1fd094c24494e963363e31dab, type: 2}
-  interactRange: 2
+  dialogue: {fileID: 11400000, guid: 19f2b7b58ed07924a827aa14478f6eb0, type: 2}
+  gapRatio: 0.4
+  interactRange: 1
   points: 10
   oneTime: 1

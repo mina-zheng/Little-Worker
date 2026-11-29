@@ -18,7 +18,7 @@ public class BossResultUI : MonoBehaviour
 
     public void Show(bool won, int score, int needed)
     {
-        titleText.text = won ? "You win!" : "You lose";
+        titleText.text = won ? "VICTORY!" : "FAILURE\n BIG CORP WINS. AGAIN.";
         detailText.text = $"Score {score} / {needed} needed";
         panel.SetActive(true);
     }

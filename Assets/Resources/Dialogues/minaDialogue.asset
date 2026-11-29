@@ -12,12 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
   m_Name: minaDialogue
   m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
-  npcName: mina
+  npcName: Sejoon
   mapPrefab: {fileID: 5685388699230998794, guid: 9a20ce50691d7df42a4aee082f2f3401, type: 3}
-  npcPortrait: {fileID: 1263706544, guid: bccafa794f6cbda4b958df9529a9d20e, type: 3}
+  npcPortrait: {fileID: -1316264153, guid: 4e35f957360270e40a7f195fc1e6da84, type: 3}
   dialogueLines:
-  - meow
+  - Whoever makes these policies, they are not one of us.
+  - 'We are farmers - we know how to work the land.  '
+  - These lawmakers with their fancy suits and not a day of work here...
+  - They don't understand.
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

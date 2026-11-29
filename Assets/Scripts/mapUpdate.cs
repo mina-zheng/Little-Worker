@@ -12,7 +12,7 @@ public class mapUpdate : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (GameManager.Instance != null && GameManager.Instance.owned.Count > cardsRequired)
+        if (GameManager.Instance != null && GameManager.Instance.owned.Count < cardsRequired)
         {
             Debug.Log("Not enough cards yet");
             return; 

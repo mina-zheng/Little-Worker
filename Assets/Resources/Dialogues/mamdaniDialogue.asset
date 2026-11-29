@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
+  m_Name: mamdaniDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  npcName: Mamdani
+  mapPrefab: {fileID: 5685388699230998794, guid: caab822084e89794d8464325ecdd7e4d, type: 3}
+  npcPortrait: {fileID: 1902886175, guid: 6e0be09edfdd86b45b0349bfb92d2967, type: 3}
+  dialogueLines:
+  - The heat waves hit our town hard in the summer.
+  - We have no trees to shade from the heat. They will not replace our pavement.
+  - They promise year after year for reform, but where are they?
+  autoProgressLines: 00y
+  typingSpeed: 0.05
+  voicePitch: 1
+  autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

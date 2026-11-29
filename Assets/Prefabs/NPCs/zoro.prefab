@@ -207,6 +207,7 @@ MonoBehaviour:
   offset: {x: 0, y: 1, z: 0}
   player: {fileID: 0}
   dialogue: {fileID: 11400000, guid: 9025d55f37ab44b4296a7220e1281478, type: 2}
-  interactRange: 2
+  gapRatio: 0.4
+  interactRange: 1
   points: 10
   oneTime: 1

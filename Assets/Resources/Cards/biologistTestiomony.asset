@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f17921b89be3b94399ef5cf3ed94d47, type: 3}
   m_Name: biologistTestiomony
   m_EditorClassIdentifier: Assembly-CSharp::card
-  cardArt: {fileID: 1556796912787342653, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
+  cardArt: {fileID: 5711166872451503280, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
   cardName: Biologist
-  cardDescription: +5
+  cardDescription: +4
   cardType: 0
   cardPolicy: 0
   basePoints: 4

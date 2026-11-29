@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
   m_Name: savvyDialogue
   m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
-  npcName: savvy
+  npcName: Savvy
   mapPrefab: {fileID: 1606334717625824258, guid: 8b0b809ea17316649896e068788eb2b1, type: 3}
   npcPortrait: {fileID: 1977995703, guid: 102655e1197cc2a4aac616880d6d3003, type: 3}
   dialogueLines:
-  - Hello!
-  - I'm Savvy :)
+  - We cannot sell here. What they bring from foreign countries...
+  - Onions, carrots, everything. Is cheaper than what we make.
+  - There is no room for us local farmers here.
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

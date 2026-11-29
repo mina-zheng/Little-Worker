@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1c06f3c49dcb544b2e92daed31460b, type: 3}
   m_Name: xayahDialogue
   m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
-  npcName: xayah
+  npcName: Xayah
   mapPrefab: {fileID: 5685388699230998794, guid: 0e672fa57d9ac68439f1630f8b5fd597, type: 3}
   npcPortrait: {fileID: 6784538363987920849, guid: 5cfdb51a81c6d5b4eb980fd247880f75, type: 3}
   dialogueLines:
-  - aya
+  - 'Us ordinary people are trying our best. '
+  - 'They want to take the land. '
+  - We will not let them.
   autoProgressLines: 00y
   typingSpeed: 0.05
   voicePitch: 1
   autoProgressDelay: 1.5
+  givesCards: 1
+  isBoss: 0
+  winPoints: 28

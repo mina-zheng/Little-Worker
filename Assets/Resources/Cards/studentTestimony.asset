@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: -243312460133842817, guid: d979893b8f45be240bcb153f7d183cb9, type: 3}
   cardName: Student
-  cardDescription: +5
+  cardDescription: +4
   cardType: 0
   cardPolicy: 1
   basePoints: 4
