@@ -7,6 +7,13 @@ public class menuController : MonoBehaviour
 
     public GameObject referenceMenu;
     private bool currentState = false;
+    public static menuController Instance;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
     void Start()
     {
         menuCanvas.SetActive(false);

@@ -30,6 +30,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (isActive || d == null || d.dialogueLines.Length == 0) return;
 
+        menuController.Instance.menuCanvas.SetActive(false);
         data = d;
         idx = 0;
         isActive = true;
