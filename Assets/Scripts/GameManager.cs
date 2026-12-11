@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
 
     public int points = 0;
     public List<card> owned = new List<card>();
+
+    public bossDebuffAbstract currentBlind { get; private set; }
     private List<card> deck;
     private void Awake()
     {
@@ -20,30 +22,44 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        currentBlind = allBlinds[Random.Range(0, allBlinds.Count)];
+        currentBlind.OnStart(this);
         BuildDeck();
 
+        Debug.Log(currentBlind.Name);
+
     }
+
+    private static readonly List<bossDebuffAbstract> allBlinds = new List<bossDebuffAbstract>
+    {
+        new Propaganda(),
+        new ExecutiveSupport(),
+        new Greenwashing(),
+        new Censorship(),
+        new Nondisclosure()
+    };
 
     public void AddCard(card c)
     {
         owned.Add(c);
-        points = ComputePoints();
+        points = currentBlind.Score(owned, this);
+        Debug.Log(points);
     }
-    public int ComputePoints()
-    {
-        float additive = 0f;    
-        float multiplier = 1f;  
+    //public int ComputePoints()
+    //{
+    //    float additive = 0f;    
+    //    float multiplier = 1f;  
 
-        foreach (card c in owned)
-        {
-            int matches = CountMatches(c);
-            additive += c.basePoints + c.multPoints * matches;
-            multiplier *= Mathf.Pow(c.mult, matches);
-        }
-        if (owned.Count < 5) multiplier = 1f;
-        return Mathf.RoundToInt(additive * multiplier);
-    }
-    int CountMatches(card c)
+    //    foreach (card c in owned)
+    //    {
+    //        int matches = CountMatches(c);
+    //        additive += c.basePoints + c.multPoints * matches;
+    //        multiplier *= Mathf.Pow(c.mult, matches);
+    //    }
+    //    if (owned.Count < 5) multiplier = 1f;
+    //    return Mathf.RoundToInt(additive * multiplier);
+    //}
+    public int CountMatches(card c)
     {
         int matches = 0;
         foreach (card other in owned)
@@ -62,6 +78,20 @@ public class GameManager : MonoBehaviour
             (deck[i], deck[j]) = (deck[j], deck[i]);
         }
     }
+    public int ComputeNormalPoints()
+    {
+        float additive = 0f;
+        float multiplier = 1f;
+
+        foreach (card c in owned)
+        {
+            int matches = CountMatches(c);
+            additive += c.basePoints + c.multPoints * matches;
+            multiplier *= Mathf.Pow(c.mult, matches);
+        }
+        if (owned.Count < 5) multiplier = 1f;
+        return Mathf.RoundToInt(additive * multiplier);
+    }
 
     public List<card> DrawOffer()
     {
@@ -75,6 +105,11 @@ public class GameManager : MonoBehaviour
         }
         return offer;
     }
+    public int GetRequired(int baseRequired)
+    {
+        return currentBlind.Required(baseRequired);
+    }
+
 
     public void Return(card c)
     {

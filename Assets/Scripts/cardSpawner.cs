@@ -60,7 +60,6 @@ public class cardSpawner : MonoBehaviour
 
     public void ShowTooltip(string cardDescription, RectTransform targetCard)
     {
-        Debug.Log($"Hovering card, desc='{cardDescription}'");
         if (tooltipPanel == null || tooltipText == null || targetCard == null) return;
         if (string.IsNullOrWhiteSpace(cardDescription))
         {

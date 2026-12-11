@@ -24,4 +24,4 @@ MonoBehaviour:
   autoProgressDelay: 1.5
   givesCards: 0
   isBoss: 1
-  winPoints: 27
+  winPoints: 25

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: -2637715688747481408, guid: a415331b07aca6c4bab23e5121b8425b, type: 3}
   cardName: Local Farmer's Union
-  cardDescription: x1.4 / Economic or Environment Testimony
+  cardDescription: x1.3 / Economic or Environment Testimony
   cardType: 2
   cardPolicy: 1
   basePoints: 0

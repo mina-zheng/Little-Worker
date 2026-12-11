@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: agricultureFriendlyAction
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: -7110912216835120428, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
-  cardName: Agriculture Friendly Technology
+  cardName: Friendly Tech
   cardDescription: x1.2 / Environment Card
   cardType: 2
   cardPolicy: 0

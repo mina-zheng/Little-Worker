@@ -17,7 +17,7 @@ MonoBehaviour:
   cardDescription: +4
   cardType: 0
   cardPolicy: 2
-  basePoints: 5
+  basePoints: 4
   multPoints: 0
   mult: 1
   anyOf: []

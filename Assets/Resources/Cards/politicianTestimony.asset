@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::card
   cardArt: {fileID: -6212395662495147603, guid: 871faa0e16a385542902e5e5a950b4e6, type: 3}
   cardName: Politician
-  cardDescription: +5
+  cardDescription: +4
   cardType: 0
   cardPolicy: 2
   basePoints: 4

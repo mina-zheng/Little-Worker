@@ -25,30 +25,46 @@ public class CardChoiceUI : MonoBehaviour
     [SerializeField] private TMP_Text desc2;
     [SerializeField] private TMP_Text policy2;
 
+    public Button rerollButton;
+
     public GameObject darkOverlay;
     public GameObject cardSelectionPanel;
+    public GameObject reroll;
+    private card currentCard1;
+    private card currentCard2;
 
+    private int rerolls;
+    private int rerollsPer = 3;
+
+    public int lostPoints = 0;
 
     void Awake()
     {
         Instance = this;
         panel.SetActive(false);
+        reroll.SetActive(false);
     }
 
     public void OpenSelection()
     {
         darkOverlay.SetActive(true);
         cardSelectionPanel.SetActive(true);
+        reroll.SetActive(true);
+        rerollButton.interactable = rerolls > 0;
     }
 
     public void CloseSelection()
     {
         darkOverlay.SetActive(false);
         cardSelectionPanel.SetActive(false);
+        reroll.SetActive(false);
     }
 
     public void Show(card a, card b)
     {
+        if (!IsOpen) rerolls = rerollsPer;
+        currentCard1 = a;
+        currentCard2 = b;
         Fill(art1, name1, desc1, policy1, a);
         Fill(art2, name2, desc2, policy2, b);
 
@@ -82,5 +98,16 @@ public class CardChoiceUI : MonoBehaviour
         CloseSelection();
         Debug.Log(GameManager.Instance.points);
 
+    }
+
+    public void Reroll()
+    {
+        if (rerolls <= 0)
+            return;
+        rerolls--;
+        lostPoints--;
+        GameManager.Instance.Return(currentCard1);
+        GameManager.Instance.Return(currentCard2);
+        DialogueManager.Instance.DrawNew();
     }
 }

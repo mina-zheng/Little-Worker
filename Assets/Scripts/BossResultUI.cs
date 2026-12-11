@@ -18,6 +18,7 @@ public class BossResultUI : MonoBehaviour
 
     public void Show(bool won, int score, int needed)
     {
+        score -= CardChoiceUI.Instance.lostPoints;
         titleText.text = won ? "VICTORY!" : "FAILURE\n BIG CORP WINS. AGAIN.";
         detailText.text = $"Score {score} / {needed} needed";
         panel.SetActive(true);

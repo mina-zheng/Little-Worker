@@ -111,9 +111,13 @@ public class DialogueManager : MonoBehaviour
         if (data.isBoss)
         {
             int score = GameManager.Instance.points;
-            bool won = score >= data.winPoints;
+            int needed = GameManager.Instance.GetRequired(data.winPoints); 
+            bool won = score >= needed;
             if (BossResultUI.Instance != null)
-                BossResultUI.Instance.Show(won, score, data.winPoints);
+            {
+                score -= CardChoiceUI.Instance.lostPoints;
+                BossResultUI.Instance.Show(won, score, needed);
+            }
             else
                 Debug.Log(won ? $"WIN {score}/{data.winPoints}" : $"LOSE {score}/{data.winPoints}");
             return;
@@ -126,6 +130,17 @@ public class DialogueManager : MonoBehaviour
         {
             CardChoiceUI.Instance.Show(offer[0], offer[1]);
         }
+
+    }
+
+    public void DrawNew()
+    {
+        var newOffer = GameManager.Instance.DrawOffer();
+        if (newOffer != null && CardChoiceUI.Instance != null)
+        {
+            CardChoiceUI.Instance.Show(newOffer[0], newOffer[1]);
+        }
+
 
     }
 

@@ -24,7 +24,8 @@ MonoBehaviour:
   - all:
     - kind: 1
       policy: 0
-      type: 0
+      type: 2
+  - all:
     - kind: 1
       policy: 0
-      type: 2
+      type: 0
